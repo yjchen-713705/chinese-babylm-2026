@@ -1,0 +1,9 @@
+name: babylm-linux
+channels:
+  - https://mirror.nju.edu.cn/anaconda/cloud/conda-forge/
+  - https://mirror.nju.edu.cn/anaconda/pkgs/free/
+  - https://mirror.nju.edu.cn/anaconda/pkgs/main/
+  - defaults
+dependencies:
+  - python=3.11
+prefix: /home/yijing_chen/miniconda3/envs/babylm-linux

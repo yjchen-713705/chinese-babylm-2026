@@ -1,0 +1,9 @@
+# Chinese BabyLM — Data configuration
+data_dir: ./data
+raw:
+  ids: data/raw/ids.txt
+  pinyin: data/raw/pinyin_with_char.txt
+processed:
+  dir: data/processed
+  char_info: data/processed/char_info.json
+  corpus: data/processed/train_all.txt

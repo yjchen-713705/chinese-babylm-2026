@@ -1,0 +1,12 @@
+# Chinese BabyLM — Training configuration
+training:
+  batch_size: 256
+  epochs: 30
+  max_steps: null
+  lr: 0.0005
+  weight_decay: 0.01
+  mlm_prob: 0.15
+  lambda_tlm: 0.3
+  log_every: 50
+  gpus: "0,1"
+  output_dir: ./outputs/checkpoints

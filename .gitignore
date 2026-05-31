@@ -1,0 +1,68 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Logs
+*.log
+logs/
+*.out
+*.err
+
+# Checkpoints & models
+# outputs/
+# checkpoints/
+# hf_model/
+# *.safetensors
+# *.pth
+# *.ckpt
+# *.bin
+
+# Data (large files)
+# data/processed/
+archive/
+*.whl
+
+# Notebook caches
+.ipynb_checkpoints/
+
+# Environment
+.env
+venv/
+.venv/
+.python-version
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*.bak
+*.orig
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Wandb
+wandb/
+
+# Results (keep reports)
+# chinese-babylm-eval-pipeline/results/
+
+# Empty dirs
+transformers_full_linux/
+transformers_package/
+# chinese-babylm-eval-pipeline/*
+
+# big files
+*.tar.gz

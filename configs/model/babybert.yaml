@@ -1,0 +1,11 @@
+# Chinese BabyLM — Model configuration
+model_type: babybert
+arch:
+  hidden_size: 256
+  num_layers: 4
+  num_heads: 4
+  ffn_size: 1024
+  max_len: 64
+  dropout: 0.1
+  pinyin_embed_dim: 64
+  struct_embed_dim: 32

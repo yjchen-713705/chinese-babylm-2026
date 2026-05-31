@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "babylm"
+version = "0.1.0"
+description = "Chinese BabyLM — Training and evaluating small language models with pinyin and character structure augmentation"
+authors = [{name = "BabyLM Team"}]
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.0",
+    "transformers>=4.30",
+    "tokenizers>=0.13",
+    "datasets>=3.0",
+    "pypinyin",
+    "jieba",
+    "PyYAML",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "scikit-learn",
+    "scipy",
+]
+
+[tool.setuptools.packages.find]
+include = ["babylm*"]
