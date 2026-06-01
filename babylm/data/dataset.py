@@ -63,7 +63,9 @@ class MLMDataset(Dataset):
                     input_ids_masked[i] = tok.mask_id
                 elif r < 0.9:
                     input_ids_masked[i] = random.randint(5, tok.vocab_size - 1)
-                
+
+                # Prevent phonology label leakage:
+                # masked tokens must not expose original pinyin features.
                 initial_ids[i] = 0
                 final_ids[i] = 0
                 tone_ids[i] = 0
