@@ -125,6 +125,7 @@ def export_hf_model(checkpoint_dir: str, char_info_path: str, output_dir: str):
         pinyin_embed_dim=train_cfg.get('pinyin_embed_dim', 64),
         struct_embed_dim=train_cfg.get('struct_embed_dim', 32),
         pad_token_id=token2id['[PAD]'],
+        unk_token_id=token2id['[UNK]'],
         char_initial_ids=luts['initial'],
         char_final_ids=luts['final'],
         char_tone_ids=luts['tone'],

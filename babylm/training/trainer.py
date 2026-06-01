@@ -58,7 +58,9 @@ class Trainer:
             max_len=args.get('max_len', 64),
             dropout=args.get('dropout', 0.1),
             pad_id=self.tokenizer.pad_id,
+            unk_id=self.tokenizer.unk_id,
         )
+        log.info("Using unk_token_id from tokenizer token2id['[UNK]']: %d", self.tokenizer.unk_id)
         self.model = BabyBERT(cfg)
         log.info(f"Parameters: {self.model.num_parameters():,}")
 

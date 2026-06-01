@@ -10,6 +10,7 @@ from .config import BabyBERTHFConfig
 
 class BabyBERTForMaskedLM(PreTrainedModel):
     config_class = BabyBERTHFConfig
+    _tied_weights_keys = {"mlm_out.weight": "embeddings.char_emb.weight"}
 
     def __init__(self, config: BabyBERTHFConfig):
         super().__init__(config)
@@ -65,6 +66,22 @@ class BabyBERTForMaskedLM(PreTrainedModel):
                 config.char_struct_ids, dtype=torch.long)
 
         self.post_init()
+        self.tie_weights()
+
+    def get_input_embeddings(self):
+        return self.embeddings.char_emb
+
+    def set_input_embeddings(self, value):
+        self.embeddings.char_emb = value
+
+    def get_output_embeddings(self):
+        return self.mlm_out
+
+    def set_output_embeddings(self, new_embeddings):
+        self.mlm_out = new_embeddings
+
+    def tie_weights(self, *args, **kwargs):
+        self.mlm_out.weight = self.embeddings.char_emb.weight
 
     def _lookup(self, input_ids: torch.Tensor):
         return (

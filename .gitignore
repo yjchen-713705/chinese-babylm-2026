@@ -13,12 +13,13 @@ build/
 htmlcov/
 
 # Logs
-*.log
-logs/
+# *.log
+# logs/
 *.out
 *.err
 
 # Checkpoints & models
+outputs/checkpoints/*
 # outputs/
 # checkpoints/
 # hf_model/

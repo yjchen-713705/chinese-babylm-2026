@@ -19,6 +19,7 @@ class BabyBERTConfig:
         self.pinyin_embed_dim = kwargs.get('pinyin_embed_dim', 64)
         self.struct_embed_dim = kwargs.get('struct_embed_dim', 32)
         self.pad_id = kwargs.get('pad_id', 0)
+        self.unk_id = kwargs.get('unk_id', 1)
 
     def save(self, path):
         with open(path, 'w') as f:

@@ -65,6 +65,8 @@ class BabyBERT(nn.Module):
         mlm_loss = tlm_loss = torch.tensor(0.0, device=input_ids.device)
 
         if mlm_labels is not None:
+            mlm_labels = mlm_labels.clone()
+            mlm_labels[mlm_labels == self.cfg.unk_id] = -100
             mlm_loss = F.cross_entropy(
                 mlm_logits.view(-1, self.cfg.vocab_size),
                 mlm_labels.view(-1), ignore_index=-100)
