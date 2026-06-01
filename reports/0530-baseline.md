@@ -172,3 +172,61 @@ else:
 3. 准确率停留在随机水平
 
 **核心修复**：必须在 mask token 时同时 mask 对应的拼音特征，强制模型通过上下文学习拼音知识。
+
+---
+
+## 八、修复记录
+
+### 8.1 修复内容
+
+| 修复日期 | 修复文件 | 修复内容 |
+|----------|----------|----------|
+| 2026-06-01 | `babylm/data/dataset.py` | 在 mask token 时同时 mask 对应的拼音特征（initial_ids、final_ids、tone_ids） |
+
+### 8.2 修复代码对比
+
+**修复前（第 56-65 行）：**
+```python
+input_ids_masked = input_ids[:]
+mlm_labels = [-100] * L
+for i in range(1, L - 1):
+    if random.random() < self.mlm_prob:
+        mlm_labels[i] = input_ids[i]
+        r = random.random()
+        if r < 0.8:
+            input_ids_masked[i] = tok.mask_id
+        elif r < 0.9:
+            input_ids_masked[i] = random.randint(5, tok.vocab_size - 1)
+```
+
+**修复后（第 56-69 行）：**
+```python
+input_ids_masked = input_ids[:]
+mlm_labels = [-100] * L
+for i in range(1, L - 1):
+    if random.random() < self.mlm_prob:
+        mlm_labels[i] = input_ids[i]
+        r = random.random()
+        if r < 0.8:
+            input_ids_masked[i] = tok.mask_id
+        elif r < 0.9:
+            input_ids_masked[i] = random.randint(5, tok.vocab_size - 1)
+        
+        initial_ids[i] = 0
+        final_ids[i] = 0
+        tone_ids[i] = 0
+```
+
+### 8.3 修复效果预期
+
+| 指标 | 修复前 | 修复后预期 |
+|------|--------|-----------|
+| TLM 任务难度 | 简单（直接读取输入） | 困难（需从上下文推断） |
+| MLM 拼音学习 | 无动力 | 有动力学习字符→拼音映射 |
+| hanzi_pinyin 准确率 | ~40%（随机水平） | > 60%（超越随机） |
+
+### 8.4 后续验证步骤
+
+1. **重新训练模型**：使用修复后的数据集训练新模型
+2. **验证 MLM 拼音学习**：运行 `scripts/verify_mlm_pinyin.py` 检查同音字预测能力
+3. **重新评测**：在 hanzi_pinyin 和 hanzi_structure 任务上验证效果
