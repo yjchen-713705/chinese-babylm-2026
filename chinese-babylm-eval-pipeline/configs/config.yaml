@@ -7,7 +7,7 @@
 #   path    — HuggingFace repo ID or local directory path
 #   backend — one of: causal, mlm, mntp, enc_dec_mask, enc_dec_prefix
 models:
-  - path: /home/yijing_chen/xulab/chinese-babylm-2026/outputs/hf_model/0530_discriminativePinyin_bs8_ep1
+  - path: /Users/yijingchen/Documents/xulab/projects/cbabylm/chinese-babylm-2026/outputs/hf_model/0601_maskfix_all_bs8_ep1
     backend: mlm
 
 # Tasks to run. Comment out any group or individual task to skip it.
