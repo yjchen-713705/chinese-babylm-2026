@@ -1,0 +1,27 @@
+TEMPERATURE: 1.00
+
+### FIELD ACCURACY
+sx: 47.67
+szx: 52.78
+zy: 52.00
+pin: 66.67
+zzy: 59.09
+bw: 49.07
+xq: 83.33
+
+### UID ACCURACY
+whole2component: 48.50
+component2whole: 52.50
+
+### LINGUISTICS_TERM ACCURACY
+sx: 47.67
+szx: 52.78
+zy: 52.00
+pin: 66.67
+zzy: 59.09
+bw: 49.07
+xq: 83.33
+
+### AVERAGE ACCURACY
+50.50
+

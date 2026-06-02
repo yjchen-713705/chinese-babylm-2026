@@ -1,0 +1,14 @@
+TEMPERATURE: 1.00
+
+### FIELD ACCURACY
+class1_disjoint_freqgap_balanced: 59.90
+
+### UID ACCURACY
+class1_disjoint_freqgap_balanced: 59.90
+
+### LINGUISTICS_TERM ACCURACY
+class1_disjoint_freqgap_balanced: 59.90
+
+### AVERAGE ACCURACY
+59.90
+
