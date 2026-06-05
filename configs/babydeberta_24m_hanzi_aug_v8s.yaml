@@ -1,0 +1,65 @@
+project:
+  name: babydeberta_24m_hanzi_aug_v8s
+  seed: 61
+model_type: deberta_v2
+paths:
+  parquet: babylm-zho-natural.parquet
+  work_dir: runs/babydeberta_24m_hanzi_aug_v8s
+  tokenizer_dir: runs/babydeberta_24m_hanzi_aug/tokenizer
+  tokenized_dir: runs/babydeberta_24m_hanzi_aug_v2/wwm_blocks_natural
+  aux_tokenized_dir: runs/babydeberta_24m_hanzi_aug_v8s/wwm_blocks_aux
+  checkpoint_dir: runs/babydeberta_24m_hanzi_aug_v8s/checkpoints
+  log_file: runs/babydeberta_24m_hanzi_aug_v8s/train.log
+tokenizer:
+  vocab_size: 12000
+  min_frequency: 2
+  batch_size: 1000
+  initial_alphabet_size: 9000
+  limit_alphabet: 12000
+  force_char_files:
+  - structure_sents.txt
+dataset:
+  block_size: 192
+  validation_fraction: 0.005
+  map_batch_size: 1000
+  num_proc: 4
+model:
+  vocab_size: 12000
+  hidden_size: 384
+  num_hidden_layers: 10
+  num_attention_heads: 6
+  intermediate_size: 1536
+  max_position_embeddings: 512
+  type_vocab_size: 0
+  hidden_dropout_prob: 0.2
+  attention_probs_dropout_prob: 0.2
+  relative_attention: true
+  position_buckets: 256
+  max_relative_positions: -1
+  pos_att_type:
+  - p2c
+  - c2p
+  norm_rel_ebd: layer_norm
+  layer_norm_eps: 1.0e-07
+  pooler_dropout: 0.0
+training:
+  device: cuda
+  dtype: bfloat16
+  num_epochs: 10
+  max_steps: 30000
+  aux_fraction: 0.4
+  batch_size: 96
+  gradient_accumulation_steps: 2
+  learning_rate: 0.0003
+  weight_decay: 0.03
+  warmup_steps: 2000
+  max_grad_norm: 1.0
+  mlm_probability: 0.15
+  masking_strategy: token
+  max_ngram: 3
+  token_mask_mix: 0.2
+  dataloader_workers: 6
+  log_every: 50
+  save_every: 2000
+  eval_every: 1000
+  eval_batches: 100

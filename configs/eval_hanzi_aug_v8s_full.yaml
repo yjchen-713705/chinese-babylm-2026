@@ -1,0 +1,27 @@
+models:
+  - path: C:/Users/70650/Desktop/BabyLLM/runs/babydeberta_24m_hanzi_aug_v8s/checkpoints/step-030000
+    backend: mlm
+
+tasks:
+  zero_shot:
+    - zhoblimp
+    - hanzi_structure
+    - hanzi_pinyin
+  cogbench:
+    - word_fmri
+    - fmri
+  finetune:
+    - afqmc
+    - ocnli
+    - tnews
+    - cluewsc2020
+
+eval_dir: C:/Users/70650/Desktop/BabyLLM/evaluation_data
+results_dir: C:/Users/70650/Desktop/BabyLLM/eval_results_hanzi_aug_v8s/full_final
+
+finetune_hparams:
+  lr: 3.0e-5
+  batch_size: 32
+  max_epochs: 10
+  wsc_epochs: 30
+  seed: 42
